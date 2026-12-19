@@ -1,12 +1,12 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>AKASIN NIH BOSS</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Halaman ucapan pribadi. Penerima memasukkan NIM 10 digit untuk membuka surat yang ditulis khusus untuknya. Latar biru ultramarine dengan tirai transisi, teks besar yang naik per kata, dan gulir halus. Mirip kotak surat digital atau kartu ucapan interaktif.">
+<meta name="claude:search" content="Halaman ucapan pribadi. Penerima memasukkan password 10 digit untuk membuka surat yang ditulis khusus untuknya. Latar biru ultramarine dengan tirai transisi, teks besar yang naik per kata, dan gulir halus. Mirip kotak surat digital atau kartu ucapan interaktif.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: satu layar gerbang NIM (judul besar kiri, sepuluh kotak digit kanan), lalu surat panjang di lembar pucat dengan garis baca di sisi kiri. */
+/* Layout: satu layar gerbang password (judul besar kiri, sepuluh kotak digit kanan), lalu surat panjang di lembar pucat dengan garis baca di sisi kiri. */
 :root{
   --ultra:#2B3BFF;
   --ultra-deep:#1A25B8;
@@ -53,7 +53,7 @@ button{font:inherit}
 .cell.on{border-color:var(--sun);box-shadow:0 0 0 3px rgba(255,210,63,.35)}
 .cell.on:not(.filled)::after{content:"";width:2px;height:52%;background:var(--sun);animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.nim-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:text;border:0;background:transparent;color:transparent;caret-color:transparent}
+.pw-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:text;border:0;background:transparent;color:transparent;caret-color:transparent}
 .msg{min-height:1.6em;margin:1rem 0 1.4rem;font:400 .8rem/1.5 var(--f-mono);color:var(--mist)}
 .msg.err{color:var(--sun)}
 
@@ -119,10 +119,10 @@ button{font:inherit}
       <h1 class="gate-title"><span class="ln"><span>bukalah</span></span><span class="ln"><span> pake password</span></span></h1>
       <p class="sub">Hayoo ngapain kakk?</p>
     </div>
-    <form id="nimForm" novalidate autocomplete="off">
-      <label class="lbl" for="nim">password</label>
+    <form id="pwForm" novalidate autocomplete="off">
+      <label class="lbl" for="pw">password</label>
       <div class="cells" id="cells">
-        <input class="nim-input" id="nim" name="nim" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" enterkeyhint="go" autocomplete="off" aria-describedby="msg">
+        <input class="pw-input" id="pw" name="pw" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" enterkeyhint="go" autocomplete="off" aria-describedby="msg">
       </div>
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
       <button class="btn" type="submit"><span>buka</span><span class="ar" aria-hidden="true">→</span></button>
@@ -138,7 +138,7 @@ button{font:inherit}
     <div class="wrap">
       <p class="l-kicker">Surat untuk</p>
       <h1 class="l-name" id="lName" tabindex="-1"></h1>
-      <div class="l-meta"><span id="lNim"></span><span id="lAngkatan"></span></div>
+      <div class="l-meta"><span id="lAngkatan"></span></div>
     </div>
     <span class="ghost" id="lGhost" aria-hidden="true"></span>
   </section>
@@ -184,25 +184,25 @@ button{font:inherit}
   };
 
   var SURAT = [
-    { nim: "2504130037", nama: "KAK nopal",
+    { pw: "2511010037", angkatan: "2025", nama: "KAK nopal",
       isi: ["emmm makasih yoo kak udah pengertian maaf kalo aku ngerepotin hehe minjam PDH kemaren, jujur dari yang lain kukira kakak orang nya paling soft spoken dan Yap bener aja emang misterius susah ditebak.", "semangat lah yaa kak buat kedepannya, apapun yang dilakukan moga dimudahkan urusannya kalo ada info lomba bertim ajak dong ;)"] },
-    { nim: "2504130026", nama: "Kak Jen",
+    { pw: "2511010026", angkatan: "2025", nama: "Kak Jen",
       isi: ["heyy si kakak yang kalo aku tengok tengok paling serius diantara yang laen. gimana kabarnya kakk? mau lanjut lagi kahh, moga ketemu lagi lah yaa,", "anw maaf kalo aku suka gajelas bla bla bla, moga semua urusan kak Jen dilancarkan kalo maafin aku aamiin"] },
-    { nim: "2504140035", nama: "Haloo kak ellsa",
+    { pw: "2511020035", angkatan: "2025", nama: "Haloo kak ellsa",
       enc: ["d295eSB3aWJ1LCBtYWFmIHlhYSBrZW1hcmVuIGdhayBqYWRpIGNvc3BsYXkgYmFyZW5nIGthaywganVqdXIgcGVya2FwIHNpYnVrIGJhbmdldCBhYmlzIHRlbmFnYSBrdSBjdXl5LCB0YWh1biBkZXBhbiBsYWFoIHlhYSBzZW1vZ2Ega2V0ZW11IGxhZ2kgcGVuZ2VuIGNvc3BsYXkgYmFyZW5nIHdhbGF1cHVuIGdhYmlzYSBjcm9zc2RyZXNzLg==", "c2VsYW1hdCBkZW1pcyB5YWEgbW9nYSBtYXNpaCBha3RpZiBtZW1iYWxhcyBjaGF0IGFkaWtueWEga2FsbyBkaSBjaGF0IGV1bW0gbW9nYSB1cnVzYW5ueWEgZGlsYW5jYXJrYW4geWFhIHdhbGF1cHVuIGFrdSBsYWdpIG55dXNhaGluIHNla2FyYW5nICh5YSBrYWxvIGRpYmFjYSk="] },
-    { nim: "2504130068", nama: "Kak Nela",
+    { pw: "2511010068", angkatan: "2025", nama: "Kak Nela",
       isi: ["kakak yang katanya paling realistic tapi aku gatau nengok realistic nya darimana, jujur aku kaget wee dengan prank yang kemaren, aku ngerasa bersalah maaf lah yaa kalo aku ngebawa pengaruh dan aura buruk le akasin ini hehe.", "selamat demis kak inget kemaren kata kak eza ini bukan akhir tapi new normal, masih banyak rintangan halangan ke depannya moga bisa ko terjang semua nya tuh, kak naila aku masih bingung sama ceritamu kemaren cerita lah lagi ;)"] },
-    { nim: "2404130125", nama: "Haloo kak Wir",
+    { pw: "2411010125", angkatan: "2024", nama: "Haloo kak Wir",
       isi: ["one of kakak yang aku takutin (dulu) hai kak wir maaf sebelum nya hehe, jadi part of akasin seru banget yaa bisa melihat ini itu dan lain lain.", "makasih udah jadi wakadiv dan paylater yang baik, kalo ada utangku nyangkut dan aku lupa ingetin yaa kak (ikhlasin juga gak apa kok hehe).", "aku gatau drama selama farewell kemaren sorry to hear that tapi kakak hebat bisa bangun dari 0, mungkin kalo itu orang lain aku gatau bisa nengok akasin bisa seberkembang ini well selamat udah jadi perintis yaa wkwkww"] },
-    { nim: "2504130015", nama: "Karina Seri Fernanda",
+    { pw: "2511010015", angkatan: "2025", nama: "Karina Seri Fernanda",
       isi: ["peh, kak kok gak nginfo wee, selamat udah demis semoga dilancarkan urusannya dan semoga bisa nengok lagi di hima ini tahun depan (mungkin) hehe berharap aja.", "anw maaf kalo misalnya aku selamaa di HIMA ini kurang aktif (aku aslinya introvert) tenaga ku selalu abis tiap ketemu sama kalian tapi gapapa seru kok seru."] },
-    { nim: "2504130135", nama: "Haloo kak Nafis/Nabil/Nabila",
+    { pw: "2511010135", angkatan: "2025", nama: "Haloo kak Nafis/Nabil/Nabila",
       enc: ["c2kgcGFsaW5nIG1lZGl2LCBtYWFmIGthayB0YXBpIGt1IHRlbmdvayBzaWJ1ayB5YWEgbmFtcGFrIGFraGlyIGFraGlyIGluaS4gYWt1IHVjYXBpbiBzZWxhbWF0IGRlbWlzIGR1bHUgZW50YWggbWF1IGxhbmp1dCBhcGEgZW5nZ2Egc2VtYW5nYXQgbGFoIHlhYSBidWF0IGtlZGVwYW5ueWEsIG1vZ2EgbWFraW4gc2VyaW5nIHNlbnl1bSwgbWFraW4gc2VyaW5nIHNlcmluZyBsYWgu", "anVqdXIgYWt1IGdhYmlzYSBkZXNhaW4gcGVuZ2VuIGJlbGFqYXIgYmFueWFrIGhhbCBhcGFsYWdpIHRlbnRhbmcgZXN0ZXRpa2EsIGFrdSBwZW5nZW4gbmdlbGloYXQgYXBhIHlhbmcgbWVkaXYgbGloYXQgdGFwaSBtYWFmIGFrdSBtYXNpaCBiZWx1bSBiaXNhIG55ZWxhbSBsZWJpaCBkYWxhbSAoa2VsaWxpcGFuIG1hdGFrdSk="] },
-    { nim: "2404130043", nama: "Haloo abi Ezaa",
+    { pw: "2411010043", angkatan: "2024", nama: "Haloo abi Ezaa",
       isi: ["wopp ini dia nih kak eza yang gak aku sangka bisa kenal dan ketemu di akasin wkwkww, jujur aku gak kepikiran awalnya apasih kenapasih aku masuk sini sebelum dihipnotis.", "well sangat  teramat worth it masuk dan kenal sama anggota anggota di akasin nih lah, love y'all tapi tentu akasin gak mungkin se bounding ini tanpa usaha dan kerja keras dari kadiv nya.", "selamat demis yaa kak eza semangat menjalani magang dan jangan lupa kan kami anak anakmu gaji pertama buat akasin sabi lah yaa."] },
-    { nim: "2504140050", nama: "Kak Zahra",
+    { pw: "2511020050", angkatan: "2025", nama: "Kak Zahra",
       isi: ["kak, aku sebenarnya pengen kenal lebih dekat sama semua anggota akasin, tapi kak Zahra jujur misterius banget hehe maaf yaa kak. gimana kabarnya baik?.", "semangat yaa buat menjalani semester semester bwrikutnya selamat demis selamat udah menjadi perintis di akasin ini"] },
-    { nim: "1111111111", nama: "Haloo Akasinthink",
+    { pw: "1111111111", angkatan: "", nama: "Haloo Akasinthink",
       isi: ["Hihuu"]}
   ];
   /* ===================================================================== */
@@ -236,14 +236,14 @@ button{font:inherit}
 
   /* ---------- Elemen ---------- */
   var body = document.body;
-  var gate = $("#gate"), letter = $("#letter"), form = $("#nimForm");
-  var input = $("#nim"), cellsWrap = $("#cells"), msg = $("#msg");
+  var gate = $("#gate"), letter = $("#letter"), form = $("#pwForm");
+  var input = $("#pw"), cellsWrap = $("#cells"), msg = $("#msg");
   var curtain = $("#curtain"), curtainT = $("#curtainT");
   var nameEl = $("#lName"), ghost = $("#lGhost");
   var busy = false, stops = [];
 
-  var byNim = {};
-  SURAT.forEach(function (s) { byNim[s.nim] = s; });
+  var byPw = {};
+  SURAT.forEach(function (s) { byPw[s.pw] = s; });
 
   /* ---------- Sepuluh kotak digit: 2-2-2-4 ---------- */
   var cells = [];
@@ -334,9 +334,9 @@ button{font:inherit}
       var i = document.createElement("span"); i.textContent = w;
       o.appendChild(i); return o;
     }));
-    var angkatan = "20" + s.nim.slice(0, 2);
-    $("#lNim").textContent = "NIM " + s.nim;
-    $("#lAngkatan").textContent = "Angkatan " + angkatan;
+    var angkatan = s.angkatan || "";
+    $("#lAngkatan").textContent = angkatan ? "Angkatan " + angkatan : "";
+    $("#lAngkatan").hidden = !angkatan;
     ghost.textContent = angkatan;
     $("#lDate").textContent = CONFIG.tanggal;
     $("#lSalam").textContent = CONFIG.salam;
@@ -407,13 +407,13 @@ button{font:inherit}
     }
   }
 
-  /* ---------- Kirim NIM ---------- */
+  /* ---------- Kirim password ---------- */
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (busy) return;
     var v = input.value;
     if (v.length < 10) { fail("password terdiri dari 10 digit."); return; }
-    var s = byNim[v];
+    var s = byPw[v];
     if (!s) { fail("password salah"); return; }
     input.blur();
     curtainT.textContent = "Membuka surat · " + v;
