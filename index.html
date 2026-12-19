@@ -412,7 +412,7 @@ button{font:inherit}
     e.preventDefault();
     if (busy) return;
     var v = input.value;
-    if (v.length < 10) { fail("NIM terdiri dari 10 digit."); return; }
+    if (v.length < 10) { fail("password terdiri dari 10 digit."); return; }
     var s = byNim[v];
     if (!s) { fail("password salah"); return; }
     input.blur();
